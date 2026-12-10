@@ -156,6 +156,21 @@
   }
   .skill-tags span{ display:block; font-size:14px; padding:6px 0; color:var(--mute); }
 
+  /* ---------- Certifications ---------- */
+  .certs{ list-style:none; display:flex; flex-wrap:wrap; gap:16px 36px; }
+  .certs li{ display:flex; align-items:center; gap:12px; }
+  .certs img{ width:56px; height:56px; flex:none; display:block; }
+  .certs b, .certs em, .certs time{ display:block; line-height:1.55; font-style:normal; }
+  .certs b{ font-size:14px; font-weight:500; color:var(--ink); }
+  .certs em{ font-size:12px; color:var(--mute); }
+  .certs time{ font-size:12.5px; color:var(--mute); }
+  .hero-meta .certs{ flex-direction:column; }
+  .about-certs .certs img{ width:72px; height:72px; }
+  @media (max-width:860px){ .about-certs .certs{ flex-direction:column; } }
+  .skill-certs{ grid-column:1 / -1; }
+  .skill-certs .certs{ gap:20px 64px; }
+  .skill-certs .certs img{ width:84px; height:84px; }
+
   /* ---------- AI Projects ---------- */
   .proj-list{}
   .proj-row{
@@ -201,6 +216,7 @@
   @media (max-width:760px){ .philo-pillars{ grid-template-columns:1fr; } }
   .pillar{ padding:28px 26px 28px 0; border-right:1px solid var(--line); }
   .pillar:last-child{ border-right:none; }
+  @media (min-width:761px){ .pillar{ padding-left:26px; } }
   @media (max-width:760px){ .pillar{ border-right:none; border-bottom:1px solid var(--line); padding:24px 0; } }
   .pillar .num{ font-family:'Space Grotesk', sans-serif; font-size:11px; color:var(--accent); }
   .pillar h5{ font-family:'Space Grotesk', sans-serif; font-size:15px; margin:12px 0 8px; }
@@ -215,6 +231,14 @@
   .footer-links a{ color:var(--mute); transition:color .2s; }
   .footer-links a:hover{ color:var(--ink); }
   .footer-bottom{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:14px; font-family:'Space Grotesk', sans-serif; font-size:11px; color:var(--dim); }
+  /* ---------- Small screens: allow text to wrap ---------- */
+  @media (max-width:1024px){
+    h1.title, .hero-sub, .about-text p, .proj-body p, .philo p{
+      word-break:normal; word-break:auto-phrase; overflow-wrap:anywhere;
+    }
+    .about-grid > *{ min-width:0; }
+  }
+  @media (max-width:480px){ h1.title{ font-size:min(34px, 7.6vw); } }
 </style>
 </head>
 <body>
@@ -242,13 +266,20 @@
       進化に抗い、進化を選ぶ。<br><span class="thin">新しい自分に成長する。</span>
     </h1>
     <p class="hero-sub">
-      30年の経験を基盤にして製造業の現場でシステム設計をしてきたエンジニア、<b>釆野伊久磨</b>。
-      精密さを大切にしてきた仕事の仕方に、AIという新しい道具を加えて、次の現場をつくっています。
+      30年の経験を基盤にして製造業の現場でシステム設計をしてきたエンジニア。<br>
+      精密さを大切にしてきた仕事の仕方に、<br>
+      AIという新しい道具を加えて次の現場をつくっています。
     </p>
     <div class="hero-meta">
       <div><label>Experience</label><span>35+ Years</span></div>
-      <div><label>Core Stack</label><span>C# / SQL Server / Oracle</span></div>
-      <div><label>Now Exploring</label><span>Claude Code / AI-driven Dev</span></div>
+      <div><label>Core Stack</label><span>C#<br>SQL Server<br>Oracle</span></div>
+      <div><label>Now Exploring</label><span>Claude Code<br>AI-driven Dev</span></div>
+      <div><label>Certifications</label>
+        <ul class="certs">
+          <li><img src="images/Badge_aidd-general-standard.png" alt="AIビジネススキル検定 スタンダード 合格バッジ" width="400" height="400"><div><b>AIビジネススキル検定</b><em>スタンダード</em></div></li>
+          <li><img src="images/Badge_aidd-se-standard.png" alt="AI駆動開発検定 スタンダード 合格バッジ" width="400" height="400"><div><b>AI駆動開発検定</b><em>スタンダード</em></div></li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -270,6 +301,12 @@
         <p>
           そして今、Claude CodeをはじめとするAIエージェントを実験しながら、長年の現場感覚とAIの力をうまく掛け合わせる新しい開発スタイルを研究・取り組んでいます。
         </p>
+        <div class="about-certs">
+          <ul class="certs">
+            <li><img src="images/Badge_aidd-general-standard.png" alt="AIビジネススキル検定 スタンダード 合格バッジ" width="400" height="400"><div><b>AIビジネススキル検定</b><em>スタンダード</em><time datetime="2026-11-29">2026/11/29 取得</time></div></li>
+            <li><img src="images/Badge_aidd-se-standard.png" alt="AI駆動開発検定 スタンダード 合格バッジ" width="400" height="400"><div><b>AI駆動開発検定</b><em>スタンダード</em><time datetime="2026-12-10">2026/12/10 取得</time></div></li>
+          </ul>
+        </div>
       </div>
       <div class="timeline reveal">
         <div class="t-item">
@@ -332,6 +369,13 @@
         <h4>Consulting</h4>
         <div class="skill-tags"><span>Google Workspace導入</span><span>業務効率化コンサル</span></div>
       </div>
+      <div class="skill-cat skill-certs">
+        <h4>Certifications</h4>
+        <ul class="certs">
+          <li><img src="images/Badge_aidd-general-standard.png" alt="AIビジネススキル検定 スタンダード 合格バッジ" width="400" height="400"><div><b>AIビジネススキル検定</b><em>スタンダード</em></div></li>
+          <li><img src="images/Badge_aidd-se-standard.png" alt="AI駆動開発検定 スタンダード 合格バッジ" width="400" height="400"><div><b>AI駆動開発検定</b><em>スタンダード</em></div></li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -385,13 +429,13 @@
         <div class="k-label disp">MANUFACTURING / MOLD MANAGEMENT</div>
         <h4>金型保守情報管理システム</h4>
         <p>製造業（車両部品メーカー）の金型保守情報を一元管理するシステム。保守履歴・部品情報をデータベース化し、現場の属人化を解消。</p>
-        <div class="spec"><div><b>C#</b>言語</div><div><b>SQL</b>Server</div></div>
+        <div class="spec"><div><b>C#</b>言語</div><div><b>SQL</b>Server</div><div><b>6名</b>マネジメント</div></div>
       </div>
       <div class="career-card">
         <div class="k-label disp">MANUFACTURING / IoT INTEGRATION</div>
         <h4>生産工場 在庫・トレーサビリティシステム</h4>
         <p>三菱・OMRON製機器と連携した在庫管理・トレーサビリティシステム。生産ラインの見える化と、約50ユーザー規模での安定運用を実現。</p>
-        <div class="spec"><div><b>50+</b>Users</div><div><b>PLC</b>連携</div></div>
+        <div class="spec"><div><b>50+</b>Users</div><div><b>PLC</b>連携</div><div><b>4名</b>マネジメント</div></div>
       </div>
       <div class="career-card">
         <div class="k-label disp">MANUFACTURING / PRESS EQUIPMENT DATA</div>
